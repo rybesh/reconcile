@@ -1,4 +1,4 @@
-google-api-python-client==2.203.0
+google-api-python-client==2.204.0
 google-auth-httplib2==0.4.4
 httpx==0.29.0
 ratelimit==2.2.1
