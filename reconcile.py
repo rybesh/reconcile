@@ -2,10 +2,7 @@
 
 import httpx
 import re
-import os.path
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from google_auth_oauthlib.flow import InstalledAppFlow
+from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from ratelimit import limits, sleep_and_retry
 from time import sleep
@@ -25,22 +22,9 @@ from secrets.config import (
 
 
 def get_google_credentials():
-    credentials = None
-    if os.path.exists("secrets/token.json"):
-        credentials = Credentials.from_authorized_user_file(
-            "secrets/token.json", SCOPES
-        )
-    if not credentials or not credentials.valid:
-        if credentials and credentials.expired and credentials.refresh_token:
-            credentials.refresh(Request())
-        else:
-            flow = InstalledAppFlow.from_client_secrets_file(
-                "secrets/credentials.json", SCOPES
-            )
-            credentials = flow.run_local_server(port=0)
-        with open("secrets/token.json", "w") as token:
-            token.write(credentials.to_json())
-    return credentials
+    return service_account.Credentials.from_service_account_file(
+        "secrets/service-account.json", scopes=SCOPES
+    )
 
 
 RELEASE_ID = re.compile(r"release/(\d+)")
