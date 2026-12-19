@@ -82,7 +82,7 @@ def call_api(client: httpx.Client, endpoint: str, params: dict | None = None) ->
     r = client.get(
         API + endpoint,
         params=params,
-        headers={"Authorization": f"Discogs token={TOKEN}"},
+        headers={"Authorization": f"Discogs token={TOKEN}"} if TOKEN else {},
         timeout=TIMEOUT,
     )
     calls_remaining = int(r.headers.get("X-Discogs-Ratelimit-Remaining", 0))
